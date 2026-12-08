@@ -8,6 +8,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * @param descriptor1 - The first descriptor to compare.
  * @param descriptor2 - The second descriptor to compare.
  * @returns True if every detail's values match at the same position.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const sameDescriptor = (descriptor1: descriptor, descriptor2: descriptor): boolean => descriptor1.details.every((detail: descriptorDetail, index: number): boolean => detail.value.some(dVal => descriptor2.details[index].value.includes(dVal)))
 

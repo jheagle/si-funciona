@@ -5,6 +5,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * Get a new copy of an existing descriptor detail so that the original will not be mutated.
  * @param originalDetail - The detail to copy.
  * @returns A new, independent copy.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const cloneDescriptorDetail = (originalDetail: descriptorDetail): descriptorDetail => {
   const copyDetail: descriptorDetail | {} = {}

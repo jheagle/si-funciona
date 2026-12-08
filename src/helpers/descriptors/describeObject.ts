@@ -13,6 +13,7 @@ export type describeableObject = Array<any> | {
  * {@link module:objectDescriptors.describeObjectMap} for that) and return the descriptor which defines its own
  * structure and attributes.
  * @param object - The object or array to describe.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const describeObject = (object: describeableObject): descriptor => {
   const descriptor: descriptor = {

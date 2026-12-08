@@ -34,6 +34,7 @@ type describeObjectMapOptions = { mapLimit?: number, depthLimit?: number, keepVa
  * limit, `0` describes only the top level, etc.
  * @param options.keepValues - By default, each detail's actual values are cleared once its
  * descriptor is complete (to save memory) - set true to keep them.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const describeObjectMap = (object: describeableObject, {
   mapLimit = 1000000000,

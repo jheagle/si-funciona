@@ -10,6 +10,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * a clone is merged and returned).
  * @param  details - One or more further details to merge in.
  * @returns A new detail representing the merge of all of the above.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const assignDescriptorDetail = (originalDetail: descriptorDetail, ...details: Array<descriptorDetail>): descriptorDetail => details.reduce(
   (existingDetail, newDetail) => {

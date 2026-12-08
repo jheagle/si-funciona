@@ -9,7 +9,8 @@ conversion, and a couple of small task-sequencing primitives (`queueTimeout`, `B
 Each module of the documentation is a folder of `src/helpers/`:
 
 * `arrays`: build, merge, compare and de-duplicate arrays, and a lightweight `BasicQueue`.
-* `descriptors`: describe an object's structure (not its values) and compare/clone by that structure.
+* `descriptors` (deprecated: moved to [shapeprint](https://github.com/jheagle/shapeprint), removed in the next major):
+  describe an object's structure (not its values) and compare/clone by that structure.
 * `functions`: `curry`, `pipe`, `delay`, a sequential task queue (`queueTimeout`/`queueManager`), and other
   function-level helpers.
 * `numbers`: comparisons, ratios and random numbers.
