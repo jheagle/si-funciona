@@ -8,6 +8,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * @param descriptor - The descriptor to check.
  * @param keepValues - Set true to keep the values even once the descriptor is complete.
  * @returns The same descriptor, with `details[].value` cleared if applicable.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const checkClearValues = (descriptor: descriptor, keepValues: boolean = false): descriptor => <descriptor>setValue(
   'details',

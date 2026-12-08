@@ -13,6 +13,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * clone is merged and returned).
  * @param  descriptors - One or more further descriptors to merge in.
  * @returns A new descriptor representing the merge of all of the above.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const assignDescriptor = (originalMap: descriptor, ...descriptors: Array<descriptor>): descriptor => descriptors.reduce(
   (assignedDescriptor: descriptor, descriptor: descriptor): descriptor => {

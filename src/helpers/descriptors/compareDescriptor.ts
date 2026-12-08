@@ -8,6 +8,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * @param descriptor1 - The first descriptor to compare.
  * @param descriptor2 - The second descriptor to compare.
  * @returns True if the descriptors describe a compatible shape.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const compareDescriptor = (descriptor1: descriptor, descriptor2: descriptor): boolean => {
   if (descriptor1.isArray !== descriptor2.isArray) {

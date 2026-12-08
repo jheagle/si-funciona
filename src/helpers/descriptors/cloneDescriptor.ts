@@ -5,6 +5,7 @@ import { descriptor } from './samples/descriptor'
  * Make a copy of an object descriptor so that the original will not be mutated.
  * @param originalMap - The descriptor to copy.
  * @returns A new, independent copy.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const cloneDescriptor = (originalMap: descriptor): descriptor => {
   const copyMap: descriptor | {} = {}

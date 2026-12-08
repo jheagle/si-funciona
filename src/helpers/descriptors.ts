@@ -1,4 +1,7 @@
 /**
+ * Deprecated: these functions moved to their own package, shapeprint (`npm install shapeprint`), with the same names and
+ * signatures. They stay here, unchanged, until si-funciona's next major version.
+ *
  * A "descriptor" is a flat, serializable snapshot of an object or array's shape: for each property, its type(s),
  * whether it's nullable, and - if the property's own value is itself an object/array - a reference to that nested
  * value's own descriptor elsewhere in the same list, rather than nesting descriptors inside descriptors. This flat,

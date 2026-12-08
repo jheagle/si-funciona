@@ -8,6 +8,7 @@ import { descriptor } from './samples/descriptor'
  * @param descriptor - The descriptor whose references to search.
  * @param currentReference - The `details` index already processed - search continues after this one.
  * @returns The next detail index to process, or `undefined` if none remain.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const nextReference = (descriptor: descriptor, currentReference: number): number | undefined => descriptor.references.find(
   (nextRef: number): boolean => {

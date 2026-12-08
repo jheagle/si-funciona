@@ -10,6 +10,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * @param value - The property's value to describe.
  * @param key - The property name (or array index) this value belongs to.
  * @param index - This detail's intended position within its parent descriptor's `details` array.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const describeObjectDetail = (value: any, key: number | string = 0, index: number = 0): descriptorDetail => {
   const type: string = (typeof value)

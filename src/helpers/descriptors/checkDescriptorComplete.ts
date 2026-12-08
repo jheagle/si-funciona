@@ -6,6 +6,7 @@ import { descriptor } from './samples/descriptor'
  * had its own descriptor built yet, and set the descriptor's `complete` flag to true if so.
  * @param descriptor - The descriptor to check.
  * @returns The same descriptor, with `complete` updated.
+ * @deprecated Moved to shapeprint (`npm install shapeprint`, same name and signature); removed from si-funciona in its next major version.
  */
 const checkDescriptorComplete = (descriptor: descriptor): descriptor => <descriptor>setValue(
   'complete',
