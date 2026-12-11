@@ -4,49 +4,46 @@
 import onBodyLoad from './onBodyLoad'
 
 describe('onBodyLoad', () => {
-  test('will use callback once the document body is ready', done => {
+  test('runs the callback when the body already exists (scripts at the end of the body, defer, modules)', done => {
     expect.assertions(2)
-    const someObject = {
-      head: null,
-      body: null,
-      string: 'hello'
-    }
     onBodyLoad(
       () => {
-        someObject.head = document.head
-        someObject.body = document.body
-        expect(someObject.head).not.toBeNull()
-        expect(someObject.body).not.toBeNull()
+        expect(document.head).not.toBeNull()
+        expect(document.body).not.toBeNull()
         done()
       }
     )
-    // Update the document child list to trigger callbacks
-    const span = document.createElement('li')
-    document.documentElement.appendChild(span)
   })
 
-  test('can be called with different callbacks which will all be called', done => {
-    expect.assertions(2)
-    const someObject = {
-      head: null,
-      body: null,
-      string: 'hello'
-    }
-    onBodyLoad(
-      () => { someObject.head = document.head }
-    )
-    onBodyLoad(
-      () => { someObject.body = document.body }
-    )
+  test('runs every callback, in the order given', done => {
+    expect.assertions(1)
+    const order = []
+    onBodyLoad(() => { order.push('first') })
+    onBodyLoad(() => { order.push('second') })
     onBodyLoad(
       () => {
-        expect(someObject.head).not.toBeNull()
-        expect(someObject.body).not.toBeNull()
+        order.push('third')
+        expect(order).toEqual(['first', 'second', 'third'])
         done()
       }
     )
-    // Update the document child list to trigger callbacks
-    const span = document.createElement('li')
-    document.documentElement.appendChild(span)
+  })
+
+  test('waits for the body when there is none yet, then runs the callbacks in order', done => {
+    expect.assertions(3)
+    document.documentElement.removeChild(document.body)
+    const order = []
+    onBodyLoad(() => { order.push('first') })
+    onBodyLoad(
+      () => {
+        order.push('second')
+        expect(document.body).not.toBeNull()
+        expect(order).toEqual(['first', 'second'])
+        done()
+      }
+    )
+    // Not yet: there's no body to run against
+    expect(order).toEqual([])
+    document.documentElement.appendChild(document.createElement('body'))
   })
 })
