@@ -38,4 +38,9 @@ describe('compareArrays', () => {
       }
     ])
   })
+
+  test('NaN matches NaN, and nothing else', () => {
+    expect(compareArrays([NaN], [NaN])).toEqual([{ value: NaN, keys: [[0], [0]], result: [0, 0] }])
+    expect(compareArrays([NaN], [1]).map(({ result }) => result)).toEqual([[1, -1], [-1, 1]])
+  })
 })
