@@ -49,4 +49,8 @@ describe('isCloneable', () => {
     const someArray = ['first', 'second']
     expect(isCloneable(someArray)).toBe(true)
   })
+
+  test('an object without a prototype can be cloned', () => {
+    expect(isCloneable(Object.assign(Object.create(null), { one: 'first' }))).toBe(true)
+  })
 })
