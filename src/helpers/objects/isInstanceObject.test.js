@@ -39,4 +39,16 @@ describe('isInstanceObject', () => {
     const someArray = ['first', 'second']
     expect(isInstanceObject(someArray)).toBe(false)
   })
+
+  test('an object without a prototype is not an instance object', () => {
+    expect(isInstanceObject(Object.create(null))).toBe(false)
+    expect(isInstanceObject('2024-06'.match(/(?<year>\d+)-(?<month>\d+)/).groups)).toBe(false)
+  })
+
+  test('data under the name constructor makes no difference', () => {
+    expect(isInstanceObject({ constructor: null })).toBe(false)
+    expect(isInstanceObject({ constructor: 'Acme' })).toBe(false)
+    const date = Object.assign(new Date(), { constructor: Object })
+    expect(isInstanceObject(date)).toBe(true)
+  })
 })
