@@ -76,7 +76,8 @@ const compareArrays = (...arrays: Array<Array<any>>): compareArrayResultMap => m
           return results
         }
         if (!isObject(attr)) {
-          return current === attr ? [...results, key] : results
+          // includes finds NaN, which isn't === itself
+          return [attr].includes(current) ? [...results, key] : results
         }
         if (useArray !== Array.isArray(current)) {
           return results
