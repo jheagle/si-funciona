@@ -14,4 +14,8 @@ describe('camelCase', () => {
   test('splits an acronym from the word after it (parseJSONResponse)', () => {
     expect(camelCase('parseJSONResponse')).toBe('parseJsonResponse')
   })
+
+  test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
+    expect(camelCase(input)).toBe('')
+  })
 })

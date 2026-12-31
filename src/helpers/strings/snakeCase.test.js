@@ -14,4 +14,8 @@ describe('snakeCase', () => {
   test('splits an acronym from the word after it (parseJSONResponse)', () => {
     expect(snakeCase('parseJSONResponse')).toBe('parse_json_response')
   })
+
+  test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
+    expect(snakeCase(input)).toBe('')
+  })
 })

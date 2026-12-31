@@ -14,4 +14,8 @@ describe('kabobCase', () => {
   test('splits an acronym from the word after it (parseJSONResponse)', () => {
     expect(kabobCase('parseJSONResponse')).toBe('parse-json-response')
   })
+
+  test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
+    expect(kabobCase(input)).toBe('')
+  })
 })

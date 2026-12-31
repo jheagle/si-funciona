@@ -35,4 +35,8 @@ describe('words', () => {
   test('a plural acronym is ambiguous, as in lodash and change-case: MyAPIs is My / AP / Is', () => {
     expect(words('MyAPIs')).toEqual(['My', 'AP', 'Is'])
   })
+
+  test.each(['', '   ', '--__'])('a blank or separator-only string has no words: "%s"', input => {
+    expect(words(input)).toEqual([])
+  })
 })
