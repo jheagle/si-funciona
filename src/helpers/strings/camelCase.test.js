@@ -18,4 +18,8 @@ describe('camelCase', () => {
   test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
     expect(camelCase(input)).toBe('')
   })
+
+  test('keeps accented letters', () => {
+    expect(camelCase('Élan naïveIdea')).toBe('élanNaïveIdea')
+  })
 })

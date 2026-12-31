@@ -18,4 +18,8 @@ describe('titleCase', () => {
   test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
     expect(titleCase(input)).toBe('')
   })
+
+  test('keeps accented letters', () => {
+    expect(titleCase('Élan naïveIdea')).toBe('Élan Naïve Idea')
+  })
 })

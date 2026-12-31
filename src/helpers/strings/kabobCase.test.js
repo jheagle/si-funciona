@@ -18,4 +18,8 @@ describe('kabobCase', () => {
   test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
     expect(kabobCase(input)).toBe('')
   })
+
+  test('keeps accented letters', () => {
+    expect(kabobCase('Élan naïveIdea')).toBe('élan-naïve-idea')
+  })
 })
