@@ -18,4 +18,8 @@ describe('snakeCase', () => {
   test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
     expect(snakeCase(input)).toBe('')
   })
+
+  test('keeps accented letters', () => {
+    expect(snakeCase('Élan naïveIdea')).toBe('élan_naïve_idea')
+  })
 })

@@ -39,4 +39,22 @@ describe('words', () => {
   test.each(['', '   ', '--__'])('a blank or separator-only string has no words: "%s"', input => {
     expect(words(input)).toEqual([])
   })
+
+  test.each([
+    ['crèmeBrûlée', ['crème', 'Brûlée']],
+    ['ÉCOLEPublique', ['ÉCOLE', 'Publique']],
+    ['año-nuevo', ['año', 'nuevo']],
+    ['Straße_name', ['Straße', 'name']],
+    ['ПриветМир', ['Привет', 'Мир']],
+    ['日本語 テスト', ['日本語', 'テスト']],
+    ['コーヒー', ['コーヒー']],
+    ['हिन्दी भाषा', ['हिन्दी', 'भाषा']],
+    ['مرحبا ١٢٣', ['مرحبا', '١٢٣']]
+  ])('letters of any language count, accents included: %s', (input, expected) => {
+    expect(words(input)).toEqual(expected)
+  })
+
+  test('an accent stored as its own character stays with its letter', () => {
+    expect(words('cafe\u0301Noir E\u0301COLE')).toEqual(['cafe\u0301', 'Noir', 'E\u0301COLE'])
+  })
 })
