@@ -14,4 +14,8 @@ describe('titleCase', () => {
   test('splits an acronym from the word after it (parseJSONResponse)', () => {
     expect(titleCase('parseJSONResponse')).toBe('Parse Json Response')
   })
+
+  test.each(['', '   ', '--__'])('gives an empty string when there are no words: "%s"', input => {
+    expect(titleCase(input)).toBe('')
+  })
 })
